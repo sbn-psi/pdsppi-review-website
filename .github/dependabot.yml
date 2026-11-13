@@ -1,0 +1,17 @@
+# Security fixes only: a limit of 0 disables routine version PRs, not security PRs.
+# Container images have no jobs here, so routine image-tag PRs are off.
+version: 2
+updates:
+- package-ecosystem: pip
+  directory: /
+  schedule:
+    interval: weekly
+  open-pull-requests-limit: 0
+  groups:
+    patch-and-minor:
+      patterns:
+      - '*'
+      update-types:
+      - patch
+      - minor
+      applies-to: security-updates
